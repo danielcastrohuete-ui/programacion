@@ -61,7 +61,7 @@ public class T03E02_Operaciones {
             default -> -1;
           };
          */
-
+        //a continuación optimizamos el código con un if else
         /*
         int solucion1 = 0;
         if(operacion == '+' || operacion == '-'){
@@ -71,7 +71,7 @@ public class T03E02_Operaciones {
         }
         return solucion1;
          */
-
+        //optimizamos aún más con un ternario
         return (int) calcular(num1, num2, operacion == '+' || operacion == '-'? 0: 1, operacion);
     }
 
