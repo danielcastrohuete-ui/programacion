@@ -31,6 +31,6 @@ public class T03E01_MetodosPrueba {
             }
         }while (num2 <= num1);
 
-        System.out.println("La suma de los números comprendido entre " + num1 + " y " + num2 + " es: " + suma(num1, num2));
+        System.out.println("La suma de los números " + num1 + " y " + num2 + " es: " + suma(num1, num2));
     }
 }
