@@ -58,7 +58,36 @@ public class T03E09_MiniSpotify {
         Scanner sc = new Scanner(System.in);
         //mostrar por consola biblioteca de canciones
         listarCanciones(canciones, artistas, reproducciones, duraciones);
+        //identificar la canción más escuchada
         masEscuchas(reproducciones);
+        int maxRepros = masEscuchas(reproducciones);
+        System.out.println("La canción más escuchada es: " + canciones[maxRepros]);
+        System.out.println("Artista de la canción más escuchada: " + artistas[maxRepros]);
+        System.out.println("Tiene " + reproducciones[maxRepros] + " millones de reproducciones");
+        System.out.println("");
+
+        //calcular repros totales, media de repros, contar cuantas canciones superan la media (se debe hacer con 3 métodos)
+        totalRepros(reproducciones);
+        int totalReproducciones = totalRepros(reproducciones);
+
+        mediaRepros(reproducciones, totalReproducciones);
+        double mediaReproducciones = mediaRepros(reproducciones, totalReproducciones);
+
+        superaMedia(reproducciones, mediaReproducciones);
+        int superaMedia = superaMedia(reproducciones, mediaReproducciones);
+
+        System.out.println("El total de reproducciones es: " + totalReproducciones + " millones");
+        System.out.println("La media de reproducciones es: " + mediaReproducciones + " millones");
+        System.out.println(superaMedia + " superan la media");
+
+        //pedimos el nombre de un artista y mostramos cuantas canciones tiene
+        System.out.println("Introduce el nombre del artista que desea buscar: ");
+        String buscarArtista = sc.nextLine().trim();
+
+        buscarArtista(artistas, canciones, buscarArtista);
+        int cancionesArtistaBuscado = buscarArtista(artistas, canciones, buscarArtista);
+        System.out.println("El artista buscado es: " + buscarArtista);
+        System.out.println("El artista tiene: " + cancionesArtistaBuscado + " canciones");
     }
     static void listarCanciones(String[] canciones, String[] artistas, int[] reproducciones, int[] duraciones){
         System.out.println("==Playlist==");
@@ -70,7 +99,7 @@ public class T03E09_MiniSpotify {
             System.out.println("");
         }
     }
-    //localizar la cación con más reproducciones y mostrar su titulo, artista y numero de escuchas
+    //localizar la cación con más reproducciones y mostrar su título, artista y número de escuchas
     static int masEscuchas(int[] reproducciones){
         int maxRepros = 0;
         for (int i = 0; i < reproducciones.length; i++){
@@ -79,5 +108,37 @@ public class T03E09_MiniSpotify {
             }
         }
      return maxRepros;
+    }
+    static int totalRepros(int[] reproducciones){
+        int sumaTotal = 0;
+        for (int n: reproducciones){
+            sumaTotal += n;
+        }
+        return sumaTotal;
+    }
+    static double mediaRepros(int[] reproducciones, int totalReproducciones){
+        double mediaReproducciones = totalReproducciones / reproducciones.length;
+        return mediaReproducciones;
+    }
+    static int superaMedia(int[] reproducciones, double mediaReproducciones){
+        int superaMedia = 0;
+        for (int n: reproducciones){
+            if (n > mediaReproducciones){
+                superaMedia++;
+            }
+        }
+
+        return superaMedia;
+    }
+    static int buscarArtista(String[] artistas, String[] canciones, String buscarArtista){
+        int cancionesArtistaBuscado = 0;
+        for (String nombre: artistas){
+            if (nombre.equalsIgnoreCase(buscarArtista)){
+                cancionesArtistaBuscado++;
+            }
+
+        }
+
+        return cancionesArtistaBuscado;
     }
 }
