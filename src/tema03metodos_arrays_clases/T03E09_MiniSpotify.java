@@ -81,7 +81,7 @@ public class T03E09_MiniSpotify {
         System.out.println(superaMedia + " superan la media");
 
         //pedimos el nombre de un artista y mostramos cuantas canciones tiene
-        System.out.println("Introduce el nombre del artista que desea buscar: ");
+        System.out.print("Introduce el nombre del artista que desea buscar: ");
         String buscarArtista = sc.nextLine().trim();
 
         buscarArtista(artistas, canciones, buscarArtista);
@@ -133,7 +133,7 @@ public class T03E09_MiniSpotify {
     static int buscarArtista(String[] artistas, String[] canciones, String buscarArtista){
         int cancionesArtistaBuscado = 0;
         for (String nombre: artistas){
-            if (nombre.equalsIgnoreCase(buscarArtista)){
+            if (nombre.trim().equalsIgnoreCase(buscarArtista)){
                 cancionesArtistaBuscado++;
             }
 
