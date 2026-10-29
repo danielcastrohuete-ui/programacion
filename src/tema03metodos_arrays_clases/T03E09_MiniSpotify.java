@@ -88,6 +88,8 @@ public class T03E09_MiniSpotify {
         int cancionesArtistaBuscado = buscarArtista(artistas, canciones, buscarArtista);
         System.out.println("El artista buscado es: " + buscarArtista);
         System.out.println("El artista tiene: " + cancionesArtistaBuscado + " canciones");
+
+        sc.close();
     }
     static void listarCanciones(String[] canciones, String[] artistas, int[] reproducciones, int[] duraciones){
         System.out.println("==Playlist==");
