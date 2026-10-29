@@ -84,11 +84,18 @@ public class T03E09_MiniSpotify {
         System.out.print("Introduce el nombre del artista que desea buscar: ");
         String buscarArtista = sc.nextLine().trim();
 
-        buscarArtista(artistas, canciones, buscarArtista);
-        int cancionesArtistaBuscado = buscarArtista(artistas, canciones, buscarArtista);
-        System.out.println("El artista buscado es: " + buscarArtista);
-        System.out.println("El artista tiene: " + cancionesArtistaBuscado + " canciones");
+        buscarArtista(artistas, buscarArtista);
+        int cancionesArtistaBuscado = buscarArtista(artistas, buscarArtista);
 
+        /*
+        if (cancionesArtistaBuscado == 0){
+            System.out.println("El artista " + buscarArtista + " no tiene ninguna canción en la playlist");
+        }else {
+            System.out.println("El artista " + buscarArtista + " tiene: " + cancionesArtistaBuscado + " canciones");
+        }
+         */
+
+        System.out.print( "El artista " + buscarArtista + (cancionesArtistaBuscado == 0? " no tiene ninguna canción en la playlist" : " tiene: " + cancionesArtistaBuscado + " canciones"));
         sc.close();
     }
     static void listarCanciones(String[] canciones, String[] artistas, int[] reproducciones, int[] duraciones){
@@ -119,8 +126,7 @@ public class T03E09_MiniSpotify {
         return sumaTotal;
     }
     static double mediaRepros(int[] reproducciones, int totalReproducciones){
-        double mediaReproducciones = totalReproducciones / reproducciones.length;
-        return mediaReproducciones;
+        return totalReproducciones / reproducciones.length;
     }
     static int superaMedia(int[] reproducciones, double mediaReproducciones){
         int superaMedia = 0;
@@ -132,7 +138,7 @@ public class T03E09_MiniSpotify {
 
         return superaMedia;
     }
-    static int buscarArtista(String[] artistas, String[] canciones, String buscarArtista){
+    static int buscarArtista(String[] artistas, String buscarArtista){
         int cancionesArtistaBuscado = 0;
         for (String nombre: artistas){
             if (nombre.equalsIgnoreCase(buscarArtista)){
