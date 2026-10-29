@@ -135,12 +135,11 @@ public class T03E09_MiniSpotify {
     static int buscarArtista(String[] artistas, String[] canciones, String buscarArtista){
         int cancionesArtistaBuscado = 0;
         for (String nombre: artistas){
-            if (nombre.trim().equalsIgnoreCase(buscarArtista)){
+            if (nombre.equalsIgnoreCase(buscarArtista)){
                 cancionesArtistaBuscado++;
             }
 
         }
-
         return cancionesArtistaBuscado;
     }
 }
