@@ -95,11 +95,22 @@ public class T03E09_MiniSpotify {
         }
          */
 
-        System.out.print( "El artista " + buscarArtista + (cancionesArtistaBuscado == 0? " no tiene ninguna canción en la playlist" : " tiene: " + cancionesArtistaBuscado + " canciones"));
+        System.out.print( "El artista " + buscarArtista + (cancionesArtistaBuscado == 0? " no tiene ninguna canción en la biblioteca" : " tiene: " + cancionesArtistaBuscado + " canciones en la biblioteca"));
+
+        //meter todas las canciones que superen la cantidad de repros que indique el usuario en la playlist
+        System.out.print("Introducir número de reproducciones");
+        int escuchas = sc.nextInt();
+        crearPlaylist(reproducciones, escuchas);
+        int[] playlist = crearPlaylist(reproducciones, escuchas);
+
+        for (int posiPlaylist: playlist){
+
+        }
+
         sc.close();
     }
     static void listarCanciones(String[] canciones, String[] artistas, int[] reproducciones, int[] duraciones){
-        System.out.println("==Playlist==");
+        System.out.println("==Biblioteca de canciones==");
         for (int i = 0; i < canciones.length; i++){
             System.out.println((i+1) + "º. Canción: " + canciones[i]);
             System.out.println("Artista: " + artistas[i]);
@@ -147,5 +158,22 @@ public class T03E09_MiniSpotify {
 
         }
         return cancionesArtistaBuscado;
+    }
+    static int[] crearPlaylist (int[] reproducciones, int escuchas){
+        int n = 0;
+        for (int i = 0; i < reproducciones.length; i++){
+            if (reproducciones[i] > escuchas){
+                n++;
+            }
+        }
+        int[] playlist = new int[n];
+        for (int i = 0, j = 0; j < playlist.length; i++){
+            if (reproducciones[i] > escuchas){
+                playlist[j] = i;
+                j++;
+            }
+
+        }
+        return playlist;
     }
 }
