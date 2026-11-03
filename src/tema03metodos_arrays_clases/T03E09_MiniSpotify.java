@@ -94,18 +94,74 @@ public class T03E09_MiniSpotify {
             System.out.println("El artista " + buscarArtista + " tiene: " + cancionesArtistaBuscado + " canciones");
         }
          */
+        //optimizamos el print a una sola línea
 
         System.out.print( "El artista " + buscarArtista + (cancionesArtistaBuscado == 0? " no tiene ninguna canción en la biblioteca" : " tiene: " + cancionesArtistaBuscado + " canciones en la biblioteca"));
 
         //meter todas las canciones que superen la cantidad de repros que indique el usuario en la playlist
-        System.out.print("Introducir número de reproducciones");
+        System.out.print("\nIntroducir número de reproducciones: ");
         int escuchas = sc.nextInt();
         crearPlaylist(reproducciones, escuchas);
         int[] playlist = crearPlaylist(reproducciones, escuchas);
 
+        int indicePlaylist = 0;
+        System.out.println("==Playlist==");
         for (int posiPlaylist: playlist){
-
+            indicePlaylist++;
+            System.out.println(indicePlaylist + ". " + canciones[posiPlaylist] + " de: " + artistas[posiPlaylist]);
         }
+
+        //automatización de pruebas
+
+        //prueba en el propio main
+        /*
+        int[] prueba1 = {100,200,300};
+        int valorEsperado = 2;
+        int valorDevuelto = masEscuchas(prueba1);
+        if (valorDevuelto == valorEsperado){
+            System.out.println("Prueba masEscuchas superada");
+        }else{
+            System.out.println("***ERROR***");
+        }
+         */
+
+        //prueba en un método
+        /*
+        String test1 = "Posición 0";
+        int[] prueba1 = {500,200,300};
+        int valorEsperado = 0;
+        testmasEscuchas(test1, prueba1, valorEsperado);
+
+        String test2 = "Posición 2";
+        int[] prueba2 = {0,0,1};
+        int valorEsperado2 = 2;
+        testmasEscuchas(test2, prueba2, valorEsperado2);
+         */
+
+        //pruebas en un método que cubre todos los casos posibles (según IA)
+        /*
+        // 1. Casos estándar con números positivos
+        testmasEscuchas("Máximo al principio", new int[]{100, 20, 30, 40}, 0);
+        testmasEscuchas("Máximo en el medio", new int[]{10, 50, 30, 20}, 1);
+        testmasEscuchas("Máximo al final", new int[]{5, 12, 8, 99}, 3);
+
+        // 2. Casos límite de tamaño
+        testmasEscuchas("Array de un solo elemento", new int[]{42}, 0);
+        // Nota: Un array vacío con esta implementación devuelve 0 por cómo está inicializado maxRepros,
+        // aunque en un diseño robusto idealmente lanzaría una excepción.
+        testmasEscuchas("Array vacío (Caso límite)", new int[]{}, 0);
+
+        // 3. Casos con elementos repetidos
+        // Como usas '>', se queda con la *primera* aparición del máximo.
+        testmasEscuchas("Máximo repetido al inicio y medio", new int[]{50, 10, 50, 30}, 0);
+        testmasEscuchas("Máximo repetido al final", new int[]{10, 20, 50, 50}, 2);
+        testmasEscuchas("Todos los elementos iguales", new int[]{5, 5, 5, 5}, 0);
+
+        // 4. Casos con números negativos y ceros
+        testmasEscuchas("Con números negativos (máximo es el menor negativo)", new int[]{-10, -50, -30, -20}, 0);
+        testmasEscuchas("Mezcla de positivos, negativos y ceros", new int[]{-5, 0, 15, -20, 10}, 2);
+        testmasEscuchas("Solo ceros", new int[]{0, 0, 0}, 0);
+         */
 
         sc.close();
     }
@@ -123,7 +179,7 @@ public class T03E09_MiniSpotify {
     static int masEscuchas(int[] reproducciones){
         int maxRepros = 0;
         for (int i = 0; i < reproducciones.length; i++){
-            if(reproducciones[i] > reproducciones[maxRepros]){
+            if(reproducciones[i] >= reproducciones[maxRepros]){
                 maxRepros = i;
             }
         }
@@ -175,5 +231,15 @@ public class T03E09_MiniSpotify {
 
         }
         return playlist;
+    }
+    //método para control de pruebas
+    static void testmasEscuchas (String nombreTest, int[] prueba, int valorEsperado){
+        int valorDevuelto = masEscuchas(prueba);
+        System.out.println("Prueba " + nombreTest);
+        if (valorDevuelto == valorEsperado){
+            System.out.println("Superada");
+        }else{
+            System.out.println("***ERROR***");
+        }
     }
 }
