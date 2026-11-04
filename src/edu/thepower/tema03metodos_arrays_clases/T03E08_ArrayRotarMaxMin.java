@@ -1,4 +1,4 @@
-package tema03metodos_arrays_clases;
+package edu.thepower.tema03metodos_arrays_clases;
 
 public class T03E08_ArrayRotarMaxMin {
     public static void main(String[] args) {

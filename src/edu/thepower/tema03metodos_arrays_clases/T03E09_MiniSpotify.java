@@ -1,4 +1,4 @@
-package tema03metodos_arrays_clases;
+package edu.thepower.tema03metodos_arrays_clases;
 
 import java.util.Scanner;
 
@@ -111,6 +111,11 @@ public class T03E09_MiniSpotify {
             System.out.println(indicePlaylist + ". " + canciones[posiPlaylist] + " de: " + artistas[posiPlaylist]);
         }
 
+        //ordenar las canciones de la más escuchada a la menos escuchada
+        ordenarPorIndice(reproducciones);
+        int[] indice = ordenarPorIndice(reproducciones);
+        listarPorIndice(indice, canciones, artistas, reproducciones, duraciones);
+
         //automatización de pruebas
 
         //prueba en el propio main
@@ -165,6 +170,7 @@ public class T03E09_MiniSpotify {
 
         sc.close();
     }
+    /*
     static void listarCanciones(String[] canciones, String[] artistas, int[] reproducciones, int[] duraciones){
         System.out.println("==Biblioteca de canciones==");
         for (int i = 0; i < canciones.length; i++){
@@ -174,6 +180,14 @@ public class T03E09_MiniSpotify {
             System.out.printf("Duración %d:%d seg%n", (duraciones[i]/60), duraciones[i]%60);
             System.out.println("");
         }
+    }
+    */
+    static void listarCanciones(String[] canciones, String[] artistas, int[] reproducciones, int[] duraciones){
+        int[] indice = new int[reproducciones.length];
+        for (int i = 0; i < indice.length; i++){
+            indice[i] = i;
+        }
+        listarPorIndice(indice, canciones, artistas, reproducciones, duraciones);
     }
     //localizar la cación con más reproducciones y mostrar su título, artista y número de escuchas
     static int masEscuchas(int[] reproducciones){
@@ -240,6 +254,66 @@ public class T03E09_MiniSpotify {
             System.out.println("Superada");
         }else{
             System.out.println("***ERROR***");
+        }
+    }
+    static void ordenar(int[] reproducciones, String[] canciones, String[] artistas, int[] duraciones){
+        int tempRepros;
+        String tempCanciones;
+        String tempArtistas;
+        int tempDuraciones;
+        boolean cambio = true;
+        for(int i = 0; i < reproducciones.length - 1 && cambio; i++){
+            cambio = false;
+            for (int j = 0; j < reproducciones.length - 1 - i; j++){
+                if (reproducciones[j] < reproducciones[j+1]){
+                    tempRepros = reproducciones[j];
+                    tempCanciones = canciones[j];
+                    tempArtistas = artistas[j];
+                    tempDuraciones = duraciones[j];
+
+                    reproducciones[j] = reproducciones[j+1];
+                    canciones[j] = canciones[j+1];
+                    artistas[j] = artistas[j+1];
+                    duraciones[j] = duraciones[j+1];
+
+                    reproducciones[j+1] = tempRepros;
+                    canciones[j+1] = tempCanciones;
+                    artistas[j+1] = tempArtistas;
+                    duraciones[j+1] = tempDuraciones;
+
+                    cambio = true;
+                }
+            }
+        }
+    }
+    static int[] ordenarPorIndice (int[] reproducciones){
+        int[] indice = new int[reproducciones.length];
+        for (int i = 0; i < indice.length; i++){
+            indice[i] = i;
+        }
+        int temp;
+        boolean cambio = true;
+        for(int i = 0; i < reproducciones.length - 1 && cambio; i++){
+            cambio = false;
+            for (int j = 0; j < reproducciones.length - 1 - i; j++){
+                if (reproducciones[indice[j]] < reproducciones[indice[j]+1]){
+                    temp = indice[j];
+                    indice[j] = indice[j+1];
+                    indice[j+1] = temp;
+                    cambio = true;
+                }
+            }
+        }
+        return indice;
+    }
+    static void listarPorIndice(int[] indice, String[] canciones, String[] artistas, int[] reproducciones, int[] duraciones){
+        System.out.println("==Biblioteca de canciones==");
+        for (int i = 0; i < canciones.length; i++){
+            System.out.println((i+1) + "º. Canción: " + canciones[indice[i]]);
+            System.out.println("Artista: " + artistas[indice[i]]);
+            System.out.printf("Reproducciones: %,d millones%n", reproducciones[indice[i]]);
+            System.out.printf("Duración %d:%d seg%n", (duraciones[indice[i]]/60), duraciones[indice[i]]%60);
+            System.out.println("");
         }
     }
 }

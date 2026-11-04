@@ -1,4 +1,4 @@
-package tema03metodos_arrays_clases;
+package edu.thepower.tema03metodos_arrays_clases;
 
 import java.util.Scanner;
 
