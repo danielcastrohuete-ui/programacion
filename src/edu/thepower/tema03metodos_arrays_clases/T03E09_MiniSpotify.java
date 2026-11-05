@@ -56,117 +56,89 @@ public class T03E09_MiniSpotify {
                 220
         };
         Scanner sc = new Scanner(System.in);
-        //mostrar por consola biblioteca de canciones
-        listarCanciones(canciones, artistas, reproducciones, duraciones);
-        //identificar la canción más escuchada
-        masEscuchas(reproducciones);
-        int maxRepros = masEscuchas(reproducciones);
-        System.out.println("La canción más escuchada es: " + canciones[maxRepros]);
-        System.out.println("Artista de la canción más escuchada: " + artistas[maxRepros]);
-        System.out.println("Tiene " + reproducciones[maxRepros] + " millones de reproducciones");
-        System.out.println("");
+        int[] indiceBasico = crearIndice(reproducciones.length);
+        int opcion;
+        do {
+            mostrarMenu();
+            opcion = sc.nextInt();
+            switch (opcion){
+                case 1:
+                    //mostrar por consola biblioteca de canciones
+                    listarCanciones(canciones, artistas, reproducciones, duraciones);
+                    break;
+                case 2:
+                    //identificar la canción más escuchada
+                    int maxRepros = masEscuchas(reproducciones);
+                    System.out.println("La canción más escuchada es: " + canciones[maxRepros]);
+                    System.out.println("Artista de la canción más escuchada: " + artistas[maxRepros]);
+                    System.out.println("Tiene " + reproducciones[maxRepros] + " millones de reproducciones");
+                    System.out.println("");
+                    break;
+                case 3:
+                    //calcular repros totales, media de repros, contar cuantas canciones superan la media (se debe hacer con 3 métodos)
+                    int totalReproducciones = totalRepros(reproducciones);
 
-        //calcular repros totales, media de repros, contar cuantas canciones superan la media (se debe hacer con 3 métodos)
-        totalRepros(reproducciones);
-        int totalReproducciones = totalRepros(reproducciones);
+                    double mediaReproducciones = mediaRepros(reproducciones, totalReproducciones);
 
-        mediaRepros(reproducciones, totalReproducciones);
-        double mediaReproducciones = mediaRepros(reproducciones, totalReproducciones);
+                    int superaMedia = superaMedia(reproducciones, mediaReproducciones);
 
-        superaMedia(reproducciones, mediaReproducciones);
-        int superaMedia = superaMedia(reproducciones, mediaReproducciones);
+                    System.out.println("El total de reproducciones es: " + totalReproducciones + " millones");
+                    System.out.println("La media de reproducciones es: " + mediaReproducciones + " millones");
+                    System.out.println(superaMedia + " superan la media");
+                    break;
+                case 4:
+                    //pedimos el nombre de un artista y mostramos cuantas canciones tiene
+                    System.out.print("Introduce el nombre del artista que desea buscar: ");
+                    sc.nextLine();
+                    String buscarArtista = sc.nextLine().trim();
 
-        System.out.println("El total de reproducciones es: " + totalReproducciones + " millones");
-        System.out.println("La media de reproducciones es: " + mediaReproducciones + " millones");
-        System.out.println(superaMedia + " superan la media");
+                    int cancionesArtistaBuscado = buscarArtista(artistas, buscarArtista);
 
-        //pedimos el nombre de un artista y mostramos cuantas canciones tiene
-        System.out.print("Introduce el nombre del artista que desea buscar: ");
-        String buscarArtista = sc.nextLine().trim();
+                    /*
+                    if (cancionesArtistaBuscado == 0){
+                        System.out.println("El artista " + buscarArtista + " no tiene ninguna canción en la playlist");
+                    }else {
+                        System.out.println("El artista " + buscarArtista + " tiene: " + cancionesArtistaBuscado + " canciones");
+                    }
+                     */
 
-        buscarArtista(artistas, buscarArtista);
-        int cancionesArtistaBuscado = buscarArtista(artistas, buscarArtista);
+                    //optimizamos el print a una sola línea
+                    System.out.print( "El artista " + buscarArtista + (cancionesArtistaBuscado == 0? " no tiene ninguna canción en la biblioteca" : " tiene: " + cancionesArtistaBuscado + " canciones en la biblioteca"));
+                    break;
+                case 5:
+                    //meter todas las canciones que superen la cantidad de repros que indique el usuario en la playlist
+                    System.out.print("\nIntroducir número de reproducciones: ");
+                    int escuchas = sc.nextInt();
+                    int[] playlist = crearPlaylist(reproducciones, escuchas);
+                    int indicePlaylist = 0;
+                    System.out.println("");
+                    System.out.println("==Playlist==");
+                    for (int posiPlaylist: playlist){
+                        indicePlaylist++;
+                        System.out.println(indicePlaylist + ". " + canciones[posiPlaylist] + " de: " + artistas[posiPlaylist]);
+                    }
+                    System.out.println("");
+                    break;
+                case 6:
+                    pruebasUnitarias();
+                    break;
+                case 7:
+                    //ordenar las canciones de la más escuchada a la menos escuchada
+                    int[] indiceRepros = ordenarPorIndice(reproducciones);
+                    listarPorIndice(indiceRepros, canciones, artistas, reproducciones, duraciones);
+                    break;
+                case 8:
+                    //ordenar las canciones de la mayor duración a la menor
+                    int[] indiceDuracion = ordenarPorIndice(duraciones);
+                    listarPorIndice(indiceDuracion, canciones, artistas, reproducciones, duraciones);
+                    break;
+                case 0:
+                    System.out.println("Vuelva pronto.");
+                    break;
+            }
 
-        /*
-        if (cancionesArtistaBuscado == 0){
-            System.out.println("El artista " + buscarArtista + " no tiene ninguna canción en la playlist");
-        }else {
-            System.out.println("El artista " + buscarArtista + " tiene: " + cancionesArtistaBuscado + " canciones");
-        }
-         */
-        //optimizamos el print a una sola línea
 
-        System.out.print( "El artista " + buscarArtista + (cancionesArtistaBuscado == 0? " no tiene ninguna canción en la biblioteca" : " tiene: " + cancionesArtistaBuscado + " canciones en la biblioteca"));
-
-        //meter todas las canciones que superen la cantidad de repros que indique el usuario en la playlist
-        System.out.print("\nIntroducir número de reproducciones: ");
-        int escuchas = sc.nextInt();
-        crearPlaylist(reproducciones, escuchas);
-        int[] playlist = crearPlaylist(reproducciones, escuchas);
-
-        int indicePlaylist = 0;
-        System.out.println("==Playlist==");
-        for (int posiPlaylist: playlist){
-            indicePlaylist++;
-            System.out.println(indicePlaylist + ". " + canciones[posiPlaylist] + " de: " + artistas[posiPlaylist]);
-        }
-
-        //ordenar las canciones de la más escuchada a la menos escuchada
-        ordenarPorIndice(reproducciones);
-        int[] indice = ordenarPorIndice(reproducciones);
-        listarPorIndice(indice, canciones, artistas, reproducciones, duraciones);
-
-        //automatización de pruebas
-
-        //prueba en el propio main
-        /*
-        int[] prueba1 = {100,200,300};
-        int valorEsperado = 2;
-        int valorDevuelto = masEscuchas(prueba1);
-        if (valorDevuelto == valorEsperado){
-            System.out.println("Prueba masEscuchas superada");
-        }else{
-            System.out.println("***ERROR***");
-        }
-         */
-
-        //prueba en un método
-        /*
-        String test1 = "Posición 0";
-        int[] prueba1 = {500,200,300};
-        int valorEsperado = 0;
-        testmasEscuchas(test1, prueba1, valorEsperado);
-
-        String test2 = "Posición 2";
-        int[] prueba2 = {0,0,1};
-        int valorEsperado2 = 2;
-        testmasEscuchas(test2, prueba2, valorEsperado2);
-         */
-
-        //pruebas en un método que cubre todos los casos posibles (según IA)
-        /*
-        // 1. Casos estándar con números positivos
-        testmasEscuchas("Máximo al principio", new int[]{100, 20, 30, 40}, 0);
-        testmasEscuchas("Máximo en el medio", new int[]{10, 50, 30, 20}, 1);
-        testmasEscuchas("Máximo al final", new int[]{5, 12, 8, 99}, 3);
-
-        // 2. Casos límite de tamaño
-        testmasEscuchas("Array de un solo elemento", new int[]{42}, 0);
-        // Nota: Un array vacío con esta implementación devuelve 0 por cómo está inicializado maxRepros,
-        // aunque en un diseño robusto idealmente lanzaría una excepción.
-        testmasEscuchas("Array vacío (Caso límite)", new int[]{}, 0);
-
-        // 3. Casos con elementos repetidos
-        // Como usas '>', se queda con la *primera* aparición del máximo.
-        testmasEscuchas("Máximo repetido al inicio y medio", new int[]{50, 10, 50, 30}, 0);
-        testmasEscuchas("Máximo repetido al final", new int[]{10, 20, 50, 50}, 2);
-        testmasEscuchas("Todos los elementos iguales", new int[]{5, 5, 5, 5}, 0);
-
-        // 4. Casos con números negativos y ceros
-        testmasEscuchas("Con números negativos (máximo es el menor negativo)", new int[]{-10, -50, -30, -20}, 0);
-        testmasEscuchas("Mezcla de positivos, negativos y ceros", new int[]{-5, 0, 15, -20, 10}, 2);
-        testmasEscuchas("Solo ceros", new int[]{0, 0, 0}, 0);
-         */
+        }while(opcion != 0);
 
         sc.close();
     }
@@ -183,17 +155,14 @@ public class T03E09_MiniSpotify {
     }
     */
     static void listarCanciones(String[] canciones, String[] artistas, int[] reproducciones, int[] duraciones){
-        int[] indice = new int[reproducciones.length];
-        for (int i = 0; i < indice.length; i++){
-            indice[i] = i;
-        }
+        int[] indice = crearIndice(reproducciones.length);
         listarPorIndice(indice, canciones, artistas, reproducciones, duraciones);
     }
     //localizar la cación con más reproducciones y mostrar su título, artista y número de escuchas
     static int masEscuchas(int[] reproducciones){
         int maxRepros = 0;
         for (int i = 0; i < reproducciones.length; i++){
-            if(reproducciones[i] >= reproducciones[maxRepros]){
+            if(reproducciones[i] > reproducciones[maxRepros]){
                 maxRepros = i;
             }
         }
@@ -207,7 +176,7 @@ public class T03E09_MiniSpotify {
         return sumaTotal;
     }
     static double mediaRepros(int[] reproducciones, int totalReproducciones){
-        return totalReproducciones / reproducciones.length;
+        return (double) totalReproducciones / reproducciones.length;
     }
     static int superaMedia(int[] reproducciones, double mediaReproducciones){
         int superaMedia = 0;
@@ -255,6 +224,7 @@ public class T03E09_MiniSpotify {
         }else{
             System.out.println("***ERROR***");
         }
+        System.out.println("");
     }
     static void ordenar(int[] reproducciones, String[] canciones, String[] artistas, int[] duraciones){
         int tempRepros;
@@ -287,16 +257,13 @@ public class T03E09_MiniSpotify {
         }
     }
     static int[] ordenarPorIndice (int[] reproducciones){
-        int[] indice = new int[reproducciones.length];
-        for (int i = 0; i < indice.length; i++){
-            indice[i] = i;
-        }
+        int[] indice = crearIndice(reproducciones.length);
         int temp;
         boolean cambio = true;
         for(int i = 0; i < reproducciones.length - 1 && cambio; i++){
             cambio = false;
             for (int j = 0; j < reproducciones.length - 1 - i; j++){
-                if (reproducciones[indice[j]] < reproducciones[indice[j]+1]){
+                if (reproducciones[indice[j]] < reproducciones[indice[j+1]]){
                     temp = indice[j];
                     indice[j] = indice[j+1];
                     indice[j+1] = temp;
@@ -315,5 +282,77 @@ public class T03E09_MiniSpotify {
             System.out.printf("Duración %d:%d seg%n", (duraciones[indice[i]]/60), duraciones[indice[i]]%60);
             System.out.println("");
         }
+    }
+    static int[] crearIndice (int longitud){
+        int[] indice = new int[longitud];
+        for (int i = 0; i < longitud; i++){
+            indice[i] = i;
+        }
+        return indice;
+    }
+    static void mostrarMenu(){
+        System.out.print(
+                "===MENÚ===\n" +
+                "1. Mostrar biblioteca\n" +
+                "2. Mostrar canción más escuchada\n" +
+                "3. Mostrar estadísticas\n" +
+                "4. Buscar canciones por artista\n" +
+                "5. Crear playlist de éxitos\n" +
+                "6. Pruebas unitarias métido masEscuchadas\n" +
+                "7. Ordenar ranking por reproducciones\n" +
+                "8. Ordenar ranking por duración\n" +
+                "0. Salir\n" +
+                "Opción: ");
+    }
+    static void pruebasUnitarias(){
+        //automatización de pruebas
+
+        //prueba en el propio main
+                    /*
+                    int[] prueba1 = {100,200,300};
+                    int valorEsperado = 2;
+                    int valorDevuelto = masEscuchas(prueba1);
+                    if (valorDevuelto == valorEsperado){
+                        System.out.println("Prueba masEscuchas superada");
+                    }else{
+                        System.out.println("***ERROR***");
+                    }
+                     */
+
+        //prueba en un método
+                    /*
+                    String test1 = "Posición 0";
+                    int[] prueba1 = {500,200,300};
+                    int valorEsperado = 0;
+                    testmasEscuchas(test1, prueba1, valorEsperado);
+
+                    String test2 = "Posición 2";
+                    int[] prueba2 = {0,0,1};
+                    int valorEsperado2 = 2;
+                    testmasEscuchas(test2, prueba2, valorEsperado2);
+                     */
+
+        //pruebas en un método que cubre todos los casos posibles (según IA)
+        // 1. Casos estándar con números positivos
+        testmasEscuchas("Máximo al principio", new int[]{100, 20, 30, 40}, 0);
+        testmasEscuchas("Máximo en el medio", new int[]{10, 50, 30, 20}, 1);
+        testmasEscuchas("Máximo al final", new int[]{5, 12, 8, 99}, 3);
+
+        // 2. Casos límite de tamaño
+        testmasEscuchas("Array de un solo elemento", new int[]{42}, 0);
+        // Nota: Un array vacío con esta implementación devuelve 0 por cómo está inicializado maxRepros,
+        // aunque en un diseño robusto idealmente lanzaría una excepción.
+        testmasEscuchas("Array vacío (Caso límite)", new int[]{}, 0);
+
+        // 3. Casos con elementos repetidos
+        // Como usas '>', se queda con la *primera* aparición del máximo.
+        testmasEscuchas("Máximo repetido al inicio y medio", new int[]{50, 10, 50, 30}, 0);
+        testmasEscuchas("Máximo repetido al final", new int[]{10, 20, 50, 50}, 2);
+        testmasEscuchas("Todos los elementos iguales", new int[]{5, 5, 5, 5}, 0);
+
+        // 4. Casos con números negativos y ceros
+        testmasEscuchas("Con números negativos (máximo es el menor negativo)", new int[]{-10, -50, -30, -20}, 0);
+        testmasEscuchas("Mezcla de positivos, negativos y ceros", new int[]{-5, 0, 15, -20, 10}, 2);
+        testmasEscuchas("Solo ceros", new int[]{0, 0, 0}, 0);
     }
 }
