@@ -124,12 +124,18 @@ public class T03E09_MiniSpotify {
                     break;
                 case 7:
                     //ordenar las canciones de la más escuchada a la menos escuchada
-                    int[] indiceRepros = ordenarPorIndice(reproducciones);
+                    sc.nextLine();
+                    System.out.print("Desea ordenar de mayor a menor número de reproducciones ´desc´ o de menor a mayor reproducciones ´asc´: ");
+                    String sentido = sc.nextLine().trim();
+                    int[] indiceRepros = ordenarPorIndice(reproducciones, sentido);
                     listarPorIndice(indiceRepros, canciones, artistas, reproducciones, duraciones);
                     break;
                 case 8:
                     //ordenar las canciones de la mayor duración a la menor
-                    int[] indiceDuracion = ordenarPorIndice(duraciones);
+                    sc.nextLine();
+                    System.out.print("Desea ordenar de mayor a menor duración ´desc´ o de menor a mayor duración ´asc´: ");
+                    String sentidoDuraciones = sc.nextLine().trim();
+                    int[] indiceDuracion = ordenarPorIndice(duraciones, sentidoDuraciones);
                     listarPorIndice(indiceDuracion, canciones, artistas, reproducciones, duraciones);
                     break;
                 case 0:
@@ -155,8 +161,10 @@ public class T03E09_MiniSpotify {
     }
     */
     static void listarCanciones(String[] canciones, String[] artistas, int[] reproducciones, int[] duraciones){
+        /*
         int[] indice = crearIndice(reproducciones.length);
-        listarPorIndice(indice, canciones, artistas, reproducciones, duraciones);
+         */
+        listarPorIndice(null, canciones, artistas, reproducciones, duraciones);
     }
     //localizar la cación con más reproducciones y mostrar su título, artista y número de escuchas
     static int masEscuchas(int[] reproducciones){
@@ -256,14 +264,14 @@ public class T03E09_MiniSpotify {
             }
         }
     }
-    static int[] ordenarPorIndice (int[] reproducciones){
+    static int[] ordenarPorIndice (int[] reproducciones, String sentido){
         int[] indice = crearIndice(reproducciones.length);
         int temp;
         boolean cambio = true;
         for(int i = 0; i < reproducciones.length - 1 && cambio; i++){
             cambio = false;
             for (int j = 0; j < reproducciones.length - 1 - i; j++){
-                if (reproducciones[indice[j]] < reproducciones[indice[j+1]]){
+                if ((sentido.equalsIgnoreCase("desc") && reproducciones[indice[j]] < reproducciones[indice[j+1]]) || (sentido.equalsIgnoreCase("asc") && reproducciones[indice[j]] > reproducciones[indice[j+1]])){
                     temp = indice[j];
                     indice[j] = indice[j+1];
                     indice[j+1] = temp;
@@ -275,11 +283,17 @@ public class T03E09_MiniSpotify {
     }
     static void listarPorIndice(int[] indice, String[] canciones, String[] artistas, int[] reproducciones, int[] duraciones){
         System.out.println("==Biblioteca de canciones==");
+        int indices;
         for (int i = 0; i < canciones.length; i++){
-            System.out.println((i+1) + "º. Canción: " + canciones[indice[i]]);
-            System.out.println("Artista: " + artistas[indice[i]]);
-            System.out.printf("Reproducciones: %,d millones%n", reproducciones[indice[i]]);
-            System.out.printf("Duración %d:%d seg%n", (duraciones[indice[i]]/60), duraciones[indice[i]]%60);
+            if (indice == null){
+                indices = i;
+            }else{
+                indices = indice[i];
+            }
+            System.out.println((i+1) + "º. Canción: " + canciones[indices]);
+            System.out.println("Artista: " + artistas[indices]);
+            System.out.printf("Reproducciones: %,d millones%n", reproducciones[indices]);
+            System.out.printf("Duración %d:%d seg%n", (duraciones[indices]/60), duraciones[indices]%60);
             System.out.println("");
         }
     }
