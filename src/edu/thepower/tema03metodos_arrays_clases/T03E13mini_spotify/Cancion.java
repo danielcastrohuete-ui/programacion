@@ -1,7 +1,9 @@
 package edu.thepower.tema03metodos_arrays_clases.T03E13mini_spotify;
 
-//atributos
 public class Cancion {
+    //Atributos de clase
+    private static int cancionesCreadas = 0;
+    //Atributos/propiedades
     private String titulo;
     private String artista;
     private int reproducciones;
@@ -9,10 +11,10 @@ public class Cancion {
 
     //Sobrecargas de Cancion
     public Cancion(){
-        this ("Desconocido", "Desconocido");
+        this (null, null);
     }
     public Cancion (String titulo, String artista){
-        this (titulo, artista, 0, 0);
+        this (titulo, artista, 0, 120);
     }
 
     //Constructor de la clase canción
@@ -25,13 +27,21 @@ public class Cancion {
         }
         this.reproducciones =  reproducciones;
 
-        if (duraciones < 0){
+        if (duraciones <= 0){
             duraciones = 120;
         }
         this.duraciones = duraciones;
+
+        //sumo 1 al contador de objetos de tipo Cancion
+        cancionesCreadas++;
     }
 
-    //getters y setters. Lectura y escritura de atributos de la clase
+    //getters y setters de los atributos de clase/static
+    public static int getCancionesCreadas() {
+        return cancionesCreadas;
+    }
+
+    //getters y setters. Lectura y escritura de atributos de los objetos
     public String getTitulo() {
         return titulo;
     }

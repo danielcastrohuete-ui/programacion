@@ -4,6 +4,7 @@ package edu.thepower.tema03metodos_arrays_clases.T03E13mini_spotify;
 public class Spotify {
     public static void main(String[] args) {
         Cancion cancion = new Cancion("Fantasía", "JC Reyes");
+        System.out.println("Número de canciones creadas " + Cancion.getCancionesCreadas());
 
         //cancion.reproducciones = 24;
         //cancion.duraciones = 180;
@@ -49,5 +50,15 @@ public class Spotify {
 
         cancion2.mostrarCancion();
         cancion3.mostrarCancion();
+
+        System.out.println("Número de canciones creadas " + Cancion.getCancionesCreadas());
+
+        //probar clase playlist
+        Playlist playlist = new Playlist(5, "favoritas");
+        playlist.mostrarPlaylist();
+        if (playlist.estaLleno()){
+            System.out.println("La playlist está llena");
+        }
+
     }
 }
