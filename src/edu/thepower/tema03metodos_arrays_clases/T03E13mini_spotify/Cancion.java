@@ -3,7 +3,7 @@ package edu.thepower.tema03metodos_arrays_clases.T03E13mini_spotify;
 public class Cancion {
     //Atributos de clase
     private static int cancionesCreadas = 0;
-    //Atributos/propiedades
+    //Atributos/propiedades de instancia
     private String titulo;
     private String artista;
     private int reproducciones;
