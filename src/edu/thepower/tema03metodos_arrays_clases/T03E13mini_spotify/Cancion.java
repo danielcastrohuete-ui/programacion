@@ -9,7 +9,7 @@ public class Cancion {
     private int reproducciones;
     private int duraciones;
 
-    //Sobrecargas de Cancion
+    //Sobrecargas del constructor
     public Cancion(){
         this (null, null);
     }
@@ -21,12 +21,12 @@ public class Cancion {
     public Cancion (String titulo, String artista, int reproducciones, int duraciones){
         this.titulo = comprobarString(titulo);
         this.artista = comprobarString(artista);
-
+        //no permitiremos reproducciones negativas
         if(reproducciones < 0){
             reproducciones = 0;
         }
         this.reproducciones =  reproducciones;
-
+        //la duración por defecto será de 120 seg si recibimos un valor negativo o 0
         if (duraciones <= 0){
             duraciones = 120;
         }
@@ -62,9 +62,12 @@ public class Cancion {
     public void mostrarCancion (){
         System.out.println("Canción " + titulo + " - " + artista);
     }
+
     public void reproducir (){
         reproducciones++;
     }
+
+    //asigna valor desconocido a titulo o artista cuando se intenta crear con un valor nulo o vacío
     private String comprobarString (String nombre){
         if(nombre == null || nombre.isBlank()){
             nombre = "desconocido";
