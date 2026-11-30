@@ -1,4 +1,4 @@
-package edu.thepower.tema03metodos_arrays_clases.T0E14depuracion_juego;
+package edu.thepower.tema03metodos_arrays_clases.T03E14depuracion_juego;
 public class CombateRPG {
     public static int recibirAtaque(int vida, int escudo, int danio) {
         int danioReal = danio;
