@@ -27,12 +27,15 @@ public class EquipoHeroes {
             sustituir(equipo, new Heroe("JH", 100, TipoHeroe.MAGO), 0);
         }
     }
-    public static int[] contador(Heroe[] equipo){
+    public static int[] contador(Heroe[] equipo) {
         TipoHeroe[] tipos = TipoHeroe.values();
         int[] contador = new int[tipos.length];
-        for (int i=0; i < equipo.length; i++){
-            if(tipos[i] == equipo[i].tipo){
-                contador[i]++;
+        if (equipo == null) {
+            return contador;
+        }
+        for (Heroe heroe : equipo) {
+            if (heroe != null && heroe.tipo != null) {
+                contador[heroe.tipo.ordinal()]++;
             }
         }
         return contador;
