@@ -27,16 +27,18 @@ public class EquipoHeroes {
             sustituir(equipo, new Heroe("JH", 100, TipoHeroe.MAGO), 0);
         }
     }
-    public static void contador(Heroe[] equipo){
+    public static int[] contador(Heroe[] equipo){
         TipoHeroe[] tipos = TipoHeroe.values();
         int[] contador = new int[tipos.length];
         for (int i=0; i < equipo.length; i++){
-            contador[i] = equipo[i].tipo.ordinal();
-
+            if(tipos[i] == equipo[i].tipo){
+                contador[i]++;
+            }
         }
+        return contador;
     }
     public static void main(String[] args) {
-        Heroe[] equipo = new Heroe[3];
+        Heroe[] equipo = new Heroe[5];
         equipo[0] = new Heroe("Thor", 50, TipoHeroe.GUERRERO);
         equipo[1] = new Heroe("Daniel", 80, TipoHeroe.MAGO);
         equipo[2] = new Heroe("JH", 100, TipoHeroe.ARQUERO);
@@ -44,6 +46,9 @@ public class EquipoHeroes {
         for (Heroe heroe: equipo) {
             System.out.println("Nombre: " + heroe.nombre + " Vida: " + heroe.vida + " Tipo: " + heroe.tipo);
         }
-        System.out.println(contador(equipo).toString());
+        int[] contador = contador(equipo);
+        for (int contadores: contador){
+            System.out.print(contadores + " ");
+        }
     }
 }
