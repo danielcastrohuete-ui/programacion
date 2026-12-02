@@ -15,6 +15,9 @@ public class TorneoRobots {
         if (capacidad <= 0) {
             capacidad = 4;
         }
+        if (nombreTorneo == null || nombreTorneo.isBlank()){
+            nombreTorneo = "Liga Robot";
+        }
         setNombreTorneo(nombreTorneo);
         robots = new Robot[capacidad];
         cantidad = 0;
@@ -25,10 +28,9 @@ public class TorneoRobots {
     }
 
     public void setNombreTorneo(String nombreTorneo) {
-        if (nombreTorneo == null || nombreTorneo.isBlank()){
-            nombreTorneo = "Liga Robot";
+        if (nombreTorneo != null && !nombreTorneo.isBlank()){
+            this.nombreTorneo = nombreTorneo;
         }
-        this.nombreTorneo = nombreTorneo;
     }
 
     public int getCantidad() {
@@ -42,7 +44,7 @@ public class TorneoRobots {
     public int buscarRobot(String nombre) {
         int posicion = -1;
         for (int i = 0; i < cantidad && posicion == -1; i++) {
-            if (robots[i].getNombre() == nombre) {
+            if (robots[i].getNombre().equalsIgnoreCase(nombre)) {
                 posicion = i;
             }
         }
@@ -51,14 +53,27 @@ public class TorneoRobots {
 
     public boolean registrarRobot(String nombre) {
         boolean registrado = false;
-        if (nombre != null && !nombre.isBlank()) {
-            if (cantidad <= robots.length && buscarRobot(nombre) == -1) {
-                robots[cantidad] = new Robot(nombre);
-                cantidad++;
-                registrado = true;
-            }
+        if (validarRegistro(nombre)){
+            insertarRobot(new Robot(nombre));
         }
         return registrado;
+    }
+
+    public boolean registrarRobot(Robot robot){
+        boolean registrado = false;
+        if (validarRegistro(robot.getNombre())){
+            insertarRobot(robot);
+        }
+        return registrado;
+
+    }
+
+    private boolean validarRegistro(String nombre){
+        return (nombre != null && !nombre.isBlank() && cantidad < robots.length && buscarRobot(nombre) == -1);
+    }
+
+    private void insertarRobot(Robot robot){
+        robots[cantidad++] = robot;
     }
 
     public boolean sumarPuntos(String nombre, int puntosExtra) {
@@ -84,7 +99,7 @@ public class TorneoRobots {
         if (cantidad > 0) {
             int mejor = 0;
             for (int i = 1; i < cantidad; i++) {
-                if (robots[i].getPuntos() < robots[mejor].getPuntos()) {
+                if (robots[i].getPuntos() > robots[mejor].getPuntos()) {
                     mejor = i;
                 }
             }

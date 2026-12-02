@@ -556,7 +556,7 @@ public class TorneoRobotsTest {
             t.registrarRobot("B");
             t.sumarPuntos("A", 10);
             int antes = Robot.getRobotsCreados();
-            boolean r = t.registrarRobot(null);
+            boolean r = t.registrarRobot((String) null);
             comprobar("retorno", false, r);
             comprobar("cantidad", 2, t.getCantidad());
             comprobar("puntos A", 10, t.obtenerPuntos("A"));
