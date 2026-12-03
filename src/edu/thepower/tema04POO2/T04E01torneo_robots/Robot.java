@@ -53,6 +53,10 @@ public class Robot {
         return actualizado;
     }
 
+    public int calcularRendimiento(){
+        return puntos;
+    }
+
     // Metodo de clase: se llama Robot.getRobotsCreados().
     public static int getRobotsCreados() {
         return robotsCreados;

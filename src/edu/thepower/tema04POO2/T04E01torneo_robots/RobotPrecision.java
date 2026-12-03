@@ -20,4 +20,9 @@ public class RobotPrecision extends Robot{
             this.precision = precision;
         }
     }
+
+    @Override
+    public int calcularRendimiento(){
+        return getPuntos() + 3 * precision;
+    }
 }

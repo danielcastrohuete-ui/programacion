@@ -20,5 +20,18 @@ public class DemoTorneo {
         torneo.mostrarClasificacion();
         System.out.println("Ganador: " + torneo.obtenerGanador());
         System.out.println("Objetos Robot creados: " + Robot.getRobotsCreados());
+
+        System.out.println("***Pruebas calcula rendimiento***");
+        System.out.println("Robot: " + robotVelocidad.getNombre());
+        System.out.println("Puntos: " + robotVelocidad.getPuntos());
+        System.out.println("Rendimiento: " + robotVelocidad.calcularRendimiento());
+
+        System.out.println("Robot: " + robotPrecision.getNombre());
+        System.out.println("Puntos: " + robotPrecision.getPuntos());
+        System.out.println("Rendimiento: " + robotPrecision.calcularRendimiento());
+
+        System.out.println("Robot: " + robotFuerza.getNombre());
+        System.out.println("Puntos: " + robotFuerza.getPuntos());
+        System.out.println("Rendimiento: " + robotFuerza.calcularRendimiento());
     }
 }

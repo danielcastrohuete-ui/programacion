@@ -20,4 +20,9 @@ public class RobotFuerza extends Robot{
             this.fuerza = fuerza;
         }
     }
+
+    @Override
+    public int calcularRendimiento(){
+        return getPuntos() + fuerza;
+    }
 }
