@@ -1,4 +1,4 @@
-package edu.thepower.tema04POO2.T01E01torneo_robots;
+package edu.thepower.tema04POO2.T04E01torneo_robots;
 
 
 import java.util.Objects;

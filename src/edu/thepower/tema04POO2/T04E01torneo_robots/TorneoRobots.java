@@ -1,4 +1,4 @@
-package edu.thepower.tema04POO2.T01E01torneo_robots;
+package edu.thepower.tema04POO2.T04E01torneo_robots;
 
 
 /** Gestiona los participantes mediante un array de objetos Robot. */
@@ -55,6 +55,7 @@ public class TorneoRobots {
         boolean registrado = false;
         if (validarRegistro(nombre)){
             insertarRobot(new Robot(nombre));
+            registrado = true;
         }
         return registrado;
     }
@@ -63,6 +64,7 @@ public class TorneoRobots {
         boolean registrado = false;
         if (validarRegistro(robot.getNombre())){
             insertarRobot(robot);
+            registrado = true;
         }
         return registrado;
 
