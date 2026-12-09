@@ -25,4 +25,9 @@ public class RobotFuerza extends Robot{
     public int calcularRendimiento(){
         return getPuntos() + fuerza;
     }
+
+    @Override
+    public String toString(){
+        return super.toString() + " | Fuerza: " + fuerza + " | Rendimiento: " + calcularRendimiento();
+    }
 }

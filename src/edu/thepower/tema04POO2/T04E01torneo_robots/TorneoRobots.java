@@ -1,6 +1,8 @@
 package edu.thepower.tema04POO2.T04E01torneo_robots;
 
 
+import java.sql.SQLOutput;
+
 /** Gestiona los participantes mediante un array de objetos Robot. */
 public class TorneoRobots {
     private String nombreTorneo;
@@ -115,5 +117,25 @@ public class TorneoRobots {
         for (int i = 0; i < cantidad; i++) {
             System.out.println(robots[i].getNombre() + ": " + robots[i].getPuntos());
         }
+    }
+
+    public void mostrarRendimientos(){
+        for (int i = 0; i < cantidad; i++){
+            System.out.println("Nombre: " + robots[i].getNombre() + " | Rendimiento: " + robots[i].calcularRendimiento());
+
+        }
+    }
+
+    public Robot mostrarMejorRendimiento(){
+        Robot mejor = null;
+        if (cantidad > 0) {
+            mejor = robots[0];
+            for (int i = 1; i < cantidad; i++) {
+                if (robots[i].calcularRendimiento() > mejor.calcularRendimiento()) {
+                    mejor = robots[i];
+                }
+            }
+        }
+        return mejor;
     }
 }

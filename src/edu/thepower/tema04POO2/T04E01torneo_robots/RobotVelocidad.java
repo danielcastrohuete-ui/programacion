@@ -20,8 +20,14 @@ public class RobotVelocidad extends Robot{
             this.velocidad = velocidad;
         }
     }
+
     @Override
     public int calcularRendimiento (){
         return getPuntos() + 2 * velocidad;
+    }
+
+    @Override
+    public String toString(){
+        return super.toString() + " | Velocidad: " + velocidad + " | Rendimiento: " + calcularRendimiento();
     }
 }

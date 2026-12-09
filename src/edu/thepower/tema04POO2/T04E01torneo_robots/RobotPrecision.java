@@ -25,4 +25,9 @@ public class RobotPrecision extends Robot{
     public int calcularRendimiento(){
         return getPuntos() + 3 * precision;
     }
+
+    @Override
+    public String toString(){
+        return super.toString() + " | Precisión: " + precision + " | Rendimiento: " + calcularRendimiento();
+    }
 }

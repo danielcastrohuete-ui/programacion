@@ -61,4 +61,10 @@ public class Robot {
     public static int getRobotsCreados() {
         return robotsCreados;
     }
+
+    //Sobreescritura del método toString
+    @Override
+    public String toString(){
+        return nombre + " | Puntos: " + puntos;
+    }
 }

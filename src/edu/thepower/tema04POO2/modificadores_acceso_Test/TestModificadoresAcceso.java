@@ -23,5 +23,7 @@ public class TestModificadoresAcceso {
 
         System.out.println("***No Hija distinto paquete***");
         noHijaDistintoPaquete.validarVisibilidad();
+
+        System.out.println(hijaMismoPaquete);
     }
 }

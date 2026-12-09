@@ -1,8 +1,10 @@
 package edu.thepower.tema04POO2.T04E01torneo_robots;
 
+import java.sql.SQLOutput;
+
 public class DemoTorneo {
     public static void main(String[] args) {
-        TorneoRobots torneo = new TorneoRobots("Copa Maker", 5);
+        TorneoRobots torneo = new TorneoRobots("Copa Maker", 10);
         torneo.registrarRobot("Atlas");
         torneo.registrarRobot("Beta");
         RobotVelocidad robotVelocidad = new RobotVelocidad("Fast&Furious", 180);
@@ -33,5 +35,10 @@ public class DemoTorneo {
         System.out.println("Robot: " + robotFuerza.getNombre());
         System.out.println("Puntos: " + robotFuerza.getPuntos());
         System.out.println("Rendimiento: " + robotFuerza.calcularRendimiento());
+
+        System.out.println(robotVelocidad);
+
+        torneo.mostrarRendimientos();
+        System.out.println(torneo.mostrarMejorRendimiento());
     }
 }
