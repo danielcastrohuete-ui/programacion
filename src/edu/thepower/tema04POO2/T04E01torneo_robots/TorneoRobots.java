@@ -56,7 +56,7 @@ public class TorneoRobots {
     public boolean registrarRobot(String nombre) {
         boolean registrado = false;
         if (validarRegistro(nombre)){
-            insertarRobot(new Robot(nombre));
+            insertarRobot(new RobotGenerico(nombre));
             registrado = true;
         }
         return registrado;

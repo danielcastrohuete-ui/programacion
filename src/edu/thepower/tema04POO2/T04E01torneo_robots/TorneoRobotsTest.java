@@ -121,7 +121,7 @@ public class TorneoRobotsTest {
     private static void prueba01() {
         iniciar("Robot: constructor simple", "Robot r = new Robot(\"R2\"); ");
         try {
-            Robot r = new Robot("R2");
+            Robot r = new RobotGenerico("R2");
             comprobar("nombre", "R2", r.getNombre());
             comprobar("puntos", 0, r.getPuntos());
         } catch (Exception e) {
@@ -133,7 +133,7 @@ public class TorneoRobotsTest {
     private static void prueba02() {
         iniciar("Robot: constructor nombre nulo", "Robot r = new Robot(null, 5); ");
         try {
-            Robot r = new Robot(null, 5);
+            Robot r = new RobotGenerico(null, 5);
             comprobar("nombre", "Robot", r.getNombre());
             comprobar("puntos", 5, r.getPuntos());
         } catch (Exception e) {
@@ -145,7 +145,7 @@ public class TorneoRobotsTest {
     private static void prueba03() {
         iniciar("Robot: constructor nombre vacio", "Robot r = new Robot(\"\", 5); ");
         try {
-            Robot r = new Robot("", 5);
+            Robot r = new RobotGenerico("", 5);
             comprobar("nombre", "Robot", r.getNombre());
             comprobar("puntos", 5, r.getPuntos());
         } catch (Exception e) {
@@ -157,7 +157,7 @@ public class TorneoRobotsTest {
     private static void prueba04() {
         iniciar("Robot: constructor nombre blanco", "Robot r = new Robot(\"   \", 5); ");
         try {
-            Robot r = new Robot("   ", 5);
+            Robot r = new RobotGenerico("   ", 5);
             comprobar("nombre", "Robot", r.getNombre());
             comprobar("puntos", 5, r.getPuntos());
         } catch (Exception e) {
@@ -169,7 +169,7 @@ public class TorneoRobotsTest {
     private static void prueba05() {
         iniciar("Robot: constructor puntos negativos", "Robot r = new Robot(\"R2\", -1); ");
         try {
-            Robot r = new Robot("R2", -1);
+            Robot r = new RobotGenerico("R2", -1);
             comprobar("puntos", 0, r.getPuntos());
         } catch (Exception e) {
             excepcion(e);
@@ -180,7 +180,7 @@ public class TorneoRobotsTest {
     private static void prueba06() {
         iniciar("Robot: constructor puntos cero", "Robot r = new Robot(\"R2\", 0); ");
         try {
-            Robot r = new Robot("R2", 0);
+            Robot r = new RobotGenerico("R2", 0);
             comprobar("puntos", 0, r.getPuntos());
         } catch (Exception e) {
             excepcion(e);
@@ -191,7 +191,7 @@ public class TorneoRobotsTest {
     private static void prueba07() {
         iniciar("Robot: setNombre valido", "Robot r = new Robot(\"R2\", 10); r.setNombre(\"C3\");");
         try {
-            Robot r = new Robot("R2", 10);
+            Robot r = new RobotGenerico("R2", 10);
             r.setNombre("C3");
             comprobar("nombre", "C3", r.getNombre());
             comprobar("puntos", 10, r.getPuntos());
@@ -204,7 +204,7 @@ public class TorneoRobotsTest {
     private static void prueba08() {
         iniciar("Robot: setNombre nulo", "Robot r = new Robot(\"R2\", 10); r.setNombre(null);");
         try {
-            Robot r = new Robot("R2", 10);
+            Robot r = new RobotGenerico("R2", 10);
             r.setNombre(null);
             comprobar("nombre", "R2", r.getNombre());
             comprobar("puntos", 10, r.getPuntos());
@@ -217,7 +217,7 @@ public class TorneoRobotsTest {
     private static void prueba09() {
         iniciar("Robot: setNombre vacio", "Robot r = new Robot(\"R2\", 10); r.setNombre(\"\");");
         try {
-            Robot r = new Robot("R2", 10);
+            Robot r = new RobotGenerico("R2", 10);
             r.setNombre("");
             comprobar("nombre", "R2", r.getNombre());
             comprobar("puntos", 10, r.getPuntos());
@@ -230,7 +230,7 @@ public class TorneoRobotsTest {
     private static void prueba10() {
         iniciar("Robot: setNombre blanco", "Robot r = new Robot(\"R2\", 10); r.setNombre(\"  \");");
         try {
-            Robot r = new Robot("R2", 10);
+            Robot r = new RobotGenerico("R2", 10);
             r.setNombre("  ");
             comprobar("nombre", "R2", r.getNombre());
             comprobar("puntos", 10, r.getPuntos());
@@ -243,7 +243,7 @@ public class TorneoRobotsTest {
     private static void prueba11() {
         iniciar("Robot: setPuntos 20", "Robot r = new Robot(\"R2\", 10); r.setPuntos(20);");
         try {
-            Robot r = new Robot("R2", 10);
+            Robot r = new RobotGenerico("R2", 10);
             r.setPuntos(20);
             comprobar("puntos", 20, r.getPuntos());
             comprobar("nombre", "R2", r.getNombre());
@@ -256,7 +256,7 @@ public class TorneoRobotsTest {
     private static void prueba12() {
         iniciar("Robot: setPuntos 0", "Robot r = new Robot(\"R2\", 10); r.setPuntos(0);");
         try {
-            Robot r = new Robot("R2", 10);
+            Robot r = new RobotGenerico("R2", 10);
             r.setPuntos(0);
             comprobar("puntos", 0, r.getPuntos());
             comprobar("nombre", "R2", r.getNombre());
@@ -269,7 +269,7 @@ public class TorneoRobotsTest {
     private static void prueba13() {
         iniciar("Robot: setPuntos -1", "Robot r = new Robot(\"R2\", 10); r.setPuntos(-1);");
         try {
-            Robot r = new Robot("R2", 10);
+            Robot r = new RobotGenerico("R2", 10);
             r.setPuntos(-1);
             comprobar("puntos", 10, r.getPuntos());
             comprobar("nombre", "R2", r.getNombre());
@@ -282,7 +282,7 @@ public class TorneoRobotsTest {
     private static void prueba14() {
         iniciar("Robot: sumarPuntos 5", "Robot r = new Robot(\"R2\", 10); boolean retorno = r.sumarPuntos(5);");
         try {
-            Robot r = new Robot("R2", 10);
+            Robot r = new RobotGenerico("R2", 10);
             boolean retorno = r.sumarPuntos(5);
             comprobar("retorno", true, retorno);
             comprobar("puntos", 15, r.getPuntos());
@@ -295,7 +295,7 @@ public class TorneoRobotsTest {
     private static void prueba15() {
         iniciar("Robot: sumarPuntos 0", "Robot r = new Robot(\"R2\", 10); boolean retorno = r.sumarPuntos(0);");
         try {
-            Robot r = new Robot("R2", 10);
+            Robot r = new RobotGenerico("R2", 10);
             boolean retorno = r.sumarPuntos(0);
             comprobar("retorno", true, retorno);
             comprobar("puntos", 10, r.getPuntos());
@@ -308,7 +308,7 @@ public class TorneoRobotsTest {
     private static void prueba16() {
         iniciar("Robot: sumarPuntos -1", "Robot r = new Robot(\"R2\", 10); boolean retorno = r.sumarPuntos(-1);");
         try {
-            Robot r = new Robot("R2", 10);
+            Robot r = new RobotGenerico("R2", 10);
             boolean retorno = r.sumarPuntos(-1);
             comprobar("retorno", false, retorno);
             comprobar("puntos", 10, r.getPuntos());
@@ -321,7 +321,7 @@ public class TorneoRobotsTest {
     private static void prueba17() {
         iniciar("Robot: acumulacion sucesiva", "Robot r = new Robot(\"R2\", 10); boolean a = r.sumarPuntos(5); boolean b = r.sumarPuntos(7);");
         try {
-            Robot r = new Robot("R2", 10);
+            Robot r = new RobotGenerico("R2", 10);
             boolean a = r.sumarPuntos(5);
             boolean b = r.sumarPuntos(7);
             comprobar("primera suma", true, a);
@@ -337,8 +337,8 @@ public class TorneoRobotsTest {
         iniciar("Robot: contador compartido", "int antes = Robot.getRobotsCreados(); Robot a = new Robot(\"A\"); Robot b = new Robot(null, -1);");
         try {
             int antes = Robot.getRobotsCreados();
-            Robot a = new Robot("A");
-            Robot b = new Robot(null, -1);
+            Robot a = new RobotGenerico("A");
+            Robot b = new RobotGenerico(null, -1);
             comprobar("incremento", 2, Robot.getRobotsCreados() - antes);
             comprobar("puntos A", 0, a.getPuntos());
             comprobar("nombre B", "Robot", b.getNombre());

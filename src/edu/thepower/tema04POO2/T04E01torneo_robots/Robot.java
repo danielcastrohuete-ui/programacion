@@ -1,7 +1,7 @@
 package edu.thepower.tema04POO2.T04E01torneo_robots;
 
 
-public class Robot {
+public abstract class Robot {
     private String nombre;
     private int puntos;
 
@@ -53,9 +53,7 @@ public class Robot {
         return actualizado;
     }
 
-    public int calcularRendimiento(){
-        return puntos;
-    }
+    public abstract int calcularRendimiento();
 
     // Metodo de clase: se llama Robot.getRobotsCreados().
     public static int getRobotsCreados() {
