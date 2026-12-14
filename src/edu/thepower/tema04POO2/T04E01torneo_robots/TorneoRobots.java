@@ -6,7 +6,7 @@ import java.sql.SQLOutput;
 /** Gestiona los participantes mediante un array de objetos Robot. */
 public class TorneoRobots {
     private String nombreTorneo;
-    private Robot[] robots;
+    private final Robot[] robots; //hacemos el array de robots final para que no se pueda reasignar
     private int cantidad;
 
     public TorneoRobots(int capacidad) {
@@ -137,5 +137,13 @@ public class TorneoRobots {
             }
         }
         return mejor;
+    }
+
+    public void entrenarParticipantes(){
+        for(int i = 0; i < cantidad; i++){
+            if (robots[i]  instanceof Entrenable e){
+                e.entrenar();
+            }
+        }
     }
 }

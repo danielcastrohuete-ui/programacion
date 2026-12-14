@@ -81,7 +81,7 @@ class Rombo extends Forma{
 
     @Override
     public double calcularPerimetro() {
-        return Math.sqrt(Math.pow(diagonalMenor / 2, 2) + Math.pow(diagonalMayor / 2, 2));
+        return 4 * Math.sqrt(Math.pow(diagonalMenor / 2, 2) + Math.pow(diagonalMayor / 2, 2));
     }
 }
 
@@ -137,7 +137,7 @@ public class Formas {
         formas[0] = new Circulo(10);
         formas[1] = new Cuadrado(10);
         formas[2] = new Rectangulo(10, 20);
-        formas[3] = new Rombo(8, 5);
+        formas[3] = new Rombo(5, 8);
 
         System.out.printf("Área total: %,.2f cm2", CalculadoraTotales.calcularTotalAreas(formas));
         System.out.printf("\nPerímetro total: %,.2f cm2", CalculadoraTotales.calcularTotalPerimetro(formas));

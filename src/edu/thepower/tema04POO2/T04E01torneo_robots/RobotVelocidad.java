@@ -1,7 +1,9 @@
 package edu.thepower.tema04POO2.T04E01torneo_robots;
 
-public class RobotVelocidad extends Robot{
+public class RobotVelocidad extends Robot implements Entrenable{
+    private final static int FACTORRENDIMIENTO = 2;
     private int velocidad;
+    private int entrenamientos = 0;
 
     public RobotVelocidad(String nombre, int velocidad) {
         super(nombre);
@@ -23,11 +25,22 @@ public class RobotVelocidad extends Robot{
 
     @Override
     public int calcularRendimiento (){
-        return getPuntos() + 2 * velocidad;
+        return getPuntos() + FACTORRENDIMIENTO * velocidad;
     }
 
     @Override
     public String toString(){
         return super.toString() + " | Velocidad: " + velocidad + " | Rendimiento: " + calcularRendimiento();
+    }
+
+    @Override
+    public void entrenar() {
+        velocidad++;
+        entrenamientos++;
+    }
+
+    @Override
+    public int getSesionesEntrenamiento() {
+        return entrenamientos;
     }
 }

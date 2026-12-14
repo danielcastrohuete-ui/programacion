@@ -2,7 +2,7 @@ package edu.thepower.tema04POO2.T04E01torneo_robots;
 
 
 public abstract class Robot {
-    private String nombre;
+    private final String nombre;
     private int puntos;
 
     // Variable de clase: compartida por todas las instancias.
@@ -16,10 +16,12 @@ public abstract class Robot {
         if (nombre == null || nombre.isBlank()){
             nombre = "Robot";
         }
+        this.nombre = nombre;
+
         if (puntos < 0){
             puntos = 0;
         }
-        setNombre(nombre);
+        //setNombre(nombre);
         setPuntos(puntos);
         robotsCreados++;
     }
@@ -28,23 +30,26 @@ public abstract class Robot {
         return nombre;
     }
 
+    /* el atributo nombre pasa a ser private y no puede ser reasignado
     public void setNombre(String nombre) {
         if (nombre != null && !nombre.isBlank()) {
             this.nombre = nombre;
         }
     }
+    */
 
     public int getPuntos() {
         return puntos;
     }
 
-    public void setPuntos(int puntos) {
+    //la asignacion siempre va a hacerse segun la clase padre (Robot), no se puede sobreescribir en las clases hijas
+    public final void setPuntos(int puntos) {
         if (puntos >= 0) {
             this.puntos = puntos;
         }
     }
 
-    public boolean sumarPuntos(int puntosExtra) {
+    public final boolean sumarPuntos(int puntosExtra) {
         boolean actualizado = false;
         if (puntosExtra >= 0) {
             puntos += puntosExtra;
