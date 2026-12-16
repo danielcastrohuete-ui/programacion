@@ -72,7 +72,7 @@ public class DemoTorneo {
         entrenamiento.registrarRobot((Robot) entrenables[0]);
         entrenamiento.registrarRobot((Robot) entrenables[2]);
         entrenamiento.registrarRobot(new RobotFuerza("Pablo", 200));
-        System.out.println((RobotVelocidad)entrenables[0].);
+        System.out.println((RobotPrecision)entrenables[0].getPrecision);
         entrenamiento.entrenarParticipantes();
     }
 }
